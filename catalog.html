@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог настольных игр — MeepleBox</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">К содержанию</a>
+
+  <!-- ШАПКА САЙТА -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="container header-topbar__inner">
+        <span class="header-topbar__info">Москва · магазин настольных игр и клуб</span>
+        <button type="button" class="header-topbar__link" data-open-modal="Задать вопрос">Обратная связь</button>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-main__inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo__icon">🎲</span>
+          <span class="brand-logo__text">MeepleBox</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="index.html" class="main-nav__link">Главная</a>
+          <a href="catalog.html" class="main-nav__link is-active">Каталог</a>
+          <a href="contacts.html" class="main-nav__link">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="catalog.html" class="btn btn--primary btn--sm">Каталог игр</a>
+          <a href="cart.html" class="btn btn--outline btn--sm">
+            Корзина <span class="cart-badge" id="header-cart-count">0</span>
+          </a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему" title="Сменить тему">☾</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация по разделам">
+          <a href="index.html">Главная</a>
+          <span>/</span>
+          <span>Каталог игр</span>
+        </nav>
+
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">10 проверенных хитов</span>
+            <h1 class="section-title">Каталог настольных игр</h1>
+          </div>
+          <div class="catalog-counter">Найдено игр: <strong id="catalog-found-count">10</strong></div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- БОКОВЫЕ ФИЛЬТРЫ (sticky-filter) -->
+          <aside class="catalog-sidebar">
+            <div class="filter-box">
+              <div class="filter-box__head">
+                <h2>Фильтры</h2>
+                <button type="button" class="filter-reset-btn" id="reset-filters-btn">Сбросить</button>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-search">Поиск по названию</label>
+                <input type="search" id="filter-search" class="filter-input" placeholder="Например: Дюна, Бункер...">
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-genre">Жанр игры</label>
+                <select id="filter-genre" class="filter-select">
+                  <option value="all">Все жанры</option>
+                  <option value="strategy">Стратегия</option>
+                  <option value="party">Для компании (пати-гейм)</option>
+                  <option value="family">Семейная</option>
+                  <option value="duel">Карточная / Дуэльная</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-players">Количество игроков</label>
+                <select id="filter-players" class="filter-select">
+                  <option value="all">Любое количество</option>
+                  <option value="1">1 игрок (соло-режим)</option>
+                  <option value="2">2 игрока</option>
+                  <option value="3-4">3–4 игрока</option>
+                  <option value="5+">5 и более игроков</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-difficulty">Сложность правил</label>
+                <select id="filter-difficulty" class="filter-select">
+                  <option value="all">Любая сложность</option>
+                  <option value="easy">Новичок (5–10 мин)</option>
+                  <option value="medium">Средняя (15–20 мин)</option>
+                  <option value="hard">Хардкор (для опытных)</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="filter-sort">Сортировка</label>
+                <select id="filter-sort" class="filter-select">
+                  <option value="default">По популярности</option>
+                  <option value="price-asc">Сначала дешевле</option>
+                  <option value="price-desc">Сначала дороже</option>
+                </select>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ПРАВАЯ ЧАСТЬ: СЕТКА ИЗ 10 КАРТОЧЕК -->
+          <div class="catalog-main">
+            <div class="catalog-empty" id="catalog-empty" hidden>
+              <h3>По выбранным фильтрам игр не найдено</h3>
+              <p>Попробуйте изменить параметры поиска или сбросить фильтры.</p>
+              <button type="button" class="btn btn--primary" id="empty-reset-btn">Показать все 10 игр</button>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid">
+              <!-- 1. Дюна: Империя -->
+              <article class="product-card" data-genre="strategy" data-players="1,2,3,4" data-difficulty="hard" data-price="5490">
+                <span class="product-card__badge">Хит недели</span>
+                <div class="product-card__thumb">
+                  <img src="Images/duneempire.png" alt="Дюна: Империя" loading="lazy">
+                </div>
+                <div class="product-card__specs">1–4 игрока · 60–120 мин · 13+</div>
+                <h3 class="product-card__title">Дюна: Империя</h3>
+                <p class="product-card__desc">Глубокая колодостроительная стратегия с выставлением рабочих во вселенной Арракиса.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">5 490 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Дюна: Империя" data-price="5490" data-image="Images/duneempire.png">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Дюна: Империя">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. Войны Чёрной Розы -->
+              <article class="product-card" data-genre="strategy" data-players="2,3,4" data-difficulty="hard" data-price="8990">
+                <span class="product-card__badge">Хардкор</span>
+                <div class="product-card__thumb product-card__thumb--contain">
+                  <img src="Images/blackrosewarrior.jfif" alt="Войны Чёрной Розы" loading="lazy">
+                </div>
+                <div class="product-card__specs">2–4 игрока · 90–120 мин · 14+</div>
+                <h3 class="product-card__title">Войны Чёрной Розы</h3>
+                <p class="product-card__desc">Тактическое фэнтези-сражение магов с составлением заклинаний и разрушаемыми залами ложи.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">8 990 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Войны Чёрной Розы" data-price="8990" data-image="Images/blackrosewarrior.jfif">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Войны Чёрной Розы">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3. Бункер -->
+              <article class="product-card" data-genre="party" data-players="4,5+" data-difficulty="easy" data-price="2990">
+                <span class="product-card__badge">Для компании</span>
+                <div class="product-card__thumb product-card__thumb--contain">
+                  <img src="Images/bunker.jfif" alt="Настольная игра Бункер" loading="lazy">
+                </div>
+                <div class="product-card__specs">4–16 игроков · 30–60 мин · 18+</div>
+                <h3 class="product-card__title">Бункер</h3>
+                <p class="product-card__desc">Дискуссионная игра на выживание: убедите остальных, что именно ваш персонаж нужен в убежище.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">2 990 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Бункер" data-price="2990" data-image="Images/bunker.jfif">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Бункер">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 4. Эволюция -->
+              <article class="product-card" data-genre="strategy" data-players="2,3,4" data-difficulty="medium" data-price="1990">
+                <span class="product-card__badge">Классика</span>
+                <div class="product-card__thumb product-card__thumb--contain">
+                  <img src="Images/evolution.jfif" alt="Настольная игра Эволюция" loading="lazy">
+                </div>
+                <div class="product-card__specs">2–4 игрока · 45–60 мин · 12+</div>
+                <h3 class="product-card__title">Эволюция</h3>
+                <p class="product-card__desc">Создавайте уникальных животных, адаптируйте их к хищникам и выживайте в меняющейся экосистеме.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">1 990 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Эволюция" data-price="1990" data-image="Images/evolution.jfif">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Эволюция">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 5. MTG: Game Night -->
+              <article class="product-card" data-genre="duel" data-players="2,3,4,5+" data-difficulty="medium" data-price="4790">
+                <span class="product-card__badge badge--new">Набор 5 колод</span>
+                <div class="product-card__thumb product-card__thumb--contain">
+                  <img src="Images/mtg-game-night.jpg" alt="Magic: The Gathering Game Night" loading="lazy">
+                </div>
+                <div class="product-card__specs">2–5 игроков · 45–60 мин · 13+</div>
+                <h3 class="product-card__title">MTG: Game Night</h3>
+                <p class="product-card__desc">Готовый набор из 5 сбалансированных колод всех цветов маны для дуэлей и битв компанией.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">4 790 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="MTG: Game Night" data-price="4790" data-image="Images/mtg-game-night.jpg">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: MTG: Game Night">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 6. Монополия -->
+              <article class="product-card" data-genre="family" data-players="2,3,4,5+" data-difficulty="easy" data-price="2690">
+                <span class="product-card__badge">Семейная</span>
+                <div class="product-card__thumb product-card__thumb--contain">
+                  <img src="Images/monopoly.jfif" alt="Настольная игра Монополия" loading="lazy">
+                </div>
+                <div class="product-card__specs">2–6 игроков · 60–120 мин · 8+</div>
+                <h3 class="product-card__title">Монополия</h3>
+                <p class="product-card__desc">Легендарная экономическая игра о покупке недвижимости, аренде и переговорах с соперниками.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">2 690 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Монополия" data-price="2690" data-image="Images/monopoly.jfif">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Монополия">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 7. UNO -->
+              <article class="product-card" data-genre="party" data-players="2,3,4,5+" data-difficulty="easy" data-price="790">
+                <span class="product-card__badge">Быстрая</span>
+                <div class="product-card__thumb product-card__thumb--contain">
+                  <img src="Images/UNO.jfif" alt="Карточная игра UNO" loading="lazy">
+                </div>
+                <div class="product-card__specs">2–10 игроков · 15–20 мин · 7+</div>
+                <h3 class="product-card__title">UNO</h3>
+                <p class="product-card__desc">Динамичная карточная игра для дороги и вечеринок — сбросьте все карты первым и не забудьте крикнуть «Уно!».</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">790 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="UNO" data-price="790" data-image="Images/UNO.jfif">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: UNO">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 8. Каркассон -->
+              <article class="product-card" data-genre="family" data-players="2,3,4,5+" data-difficulty="easy" data-price="2290">
+                <span class="product-card__badge">Хит продаж</span>
+                <div class="product-card__thumb product-card__thumb--contain">
+                  <img src="Images/carcassonne.png" alt="Настольная игра Каркассон" loading="lazy">
+                </div>
+                <div class="product-card__specs">2–5 игроков · 45 мин · 7+</div>
+                <h3 class="product-card__title">Каркассон</h3>
+                <p class="product-card__desc">Классическая семейная стратегия о строительстве средневековых городов, дорог и монастырей.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">2 290 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Каркассон" data-price="2290" data-image="Images/carcassonne.png">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Каркассон">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 9. Каскадия -->
+              <article class="product-card" data-genre="family" data-players="1,2,3,4,5+" data-difficulty="easy" data-price="3490">
+                <span class="product-card__badge badge--new">Новинка</span>
+                <div class="product-card__thumb">
+                  <img src="Images/cascadia.png" alt="Настольная игра Каскадия" loading="lazy">
+                </div>
+                <div class="product-card__specs">1–5 игроков · 60 мин · 10+</div>
+                <h3 class="product-card__title">Каскадия</h3>
+                <p class="product-card__desc">Медитативная игра-головоломка о создании гармоничной экосистемы тихоокеанского побережья.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">3 490 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Каскадия" data-price="3490" data-image="Images/cascadia.png">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Каскадия">Заказ</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 10. Кодовые имена -->
+              <article class="product-card" data-genre="party" data-players="4,5+" data-difficulty="easy" data-price="1890">
+                <span class="product-card__badge">Для компании</span>
+                <div class="product-card__thumb">
+                  <img src="Images/codenames.png" alt="Настольная игра Кодовые имена" loading="lazy">
+                </div>
+                <div class="product-card__specs">4–8 игроков · 15 мин · 10+</div>
+                <h3 class="product-card__title">Кодовые имена</h3>
+                <p class="product-card__desc">Командная игра на ассоциации и дедукцию, где капитаны шифруют агентов одним словом.</p>
+                <div class="product-card__footer">
+                  <span class="product-card__price">1 890 ₽</span>
+                  <div class="product-card__buttons">
+                    <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Кодовые имена" data-price="1890" data-image="Images/codenames.png">В корзину</button>
+                    <button type="button" class="btn btn--ghost btn--sm" data-open-modal="Быстрый заказ: Кодовые имена">Заказ</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТАБЛИЦА СРАВНЕНИЯ МОДЕЛЕЙ -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Помощь в выборе</span>
+            <h2 class="section-title">Сравнение характеристик игр</h2>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Игра</th>
+                <th>Жанр</th>
+                <th>Игроки</th>
+                <th>Время партии</th>
+                <th>Сложность</th>
+                <th>Цена</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Дюна: Империя</strong></td>
+                <td>Стратегия</td>
+                <td>1–4</td>
+                <td>60–120 мин</td>
+                <td>Хардкор</td>
+                <td>5 490 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Войны Чёрной Розы</strong></td>
+                <td>Тактическое фэнтези</td>
+                <td>2–4</td>
+                <td>90–120 мин</td>
+                <td>Хардкор</td>
+                <td>8 990 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Бункер</strong></td>
+                <td>Дискуссионная / Пати</td>
+                <td>4–16</td>
+                <td>30–60 мин</td>
+                <td>Новичок</td>
+                <td>2 990 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Эволюция</strong></td>
+                <td>Стратегия</td>
+                <td>2–4</td>
+                <td>45–60 мин</td>
+                <td>Средняя</td>
+                <td>1 990 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>MTG: Game Night</strong></td>
+                <td>Карточная дуэль</td>
+                <td>2–5</td>
+                <td>45–60 мин</td>
+                <td>Средняя</td>
+                <td>4 790 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Каркассон / Каскадия</strong></td>
+                <td>Семейная</td>
+                <td>1–5</td>
+                <td>45–60 мин</td>
+                <td>Новичок</td>
+                <td>от 2 290 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer">🎲 MeepleBox</a>
+        <p class="footer__desc">
+          Создаем настроение для ваших вечеров с помощью лучших настольных игр. Оригинальные издания с бережной доставкой по Москве и всей России.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="index.html" class="footer__link">🏠 Главная</a></li>
+          <li><a href="catalog.html" class="footer__link">🎲 Каталог игр</a></li>
+          <li><a href="cart.html" class="footer__link">🛒 Корзина</a></li>
+          <li><a href="contacts.html" class="footer__link">☎ Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Связаться</h4>
+        <ul class="footer__list">
+          <li><a href="mailto:hello@meeplebox.ru" class="footer__link">✉ hello@meeplebox.ru</a></li>
+          <li><a href="tel:+74951234567" class="footer__link">☎ +7 (495) 123-45-67</a></li>
+          <li class="footer__text">🕰 Ежедневно, 10:00–22:00</li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__title">Клуб и самовывоз</h4>
+        <p class="footer__text">📍 Москва, Новая площадь, 8с1</p>
+        <a href="catalog.html" class="btn btn--outline btn--sm footer__cta">Перейти в каталог</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© 2026 MeepleBox. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="orderModal">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modalTitle">Быстрый заказ</h2>
+        <button type="button" class="modal__close" id="closeModalBtn" aria-label="Закрыть окно">✕</button>
+      </div>
+      <form class="modal__form" id="modalForm">
+        <label class="form-field">
+          <span>Имя *</span>
+          <input type="text" name="name" required placeholder="Иван">
+        </label>
+        <label class="form-field">
+          <span>Телефон *</span>
+          <input type="tel" name="phone" required placeholder="+7 (900) 123-45-67">
+        </label>
+        <label class="form-field">
+          <span>Комментарий</span>
+          <textarea name="comment" id="modalComment" rows="2"></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+      </form>
+      <div class="modal__success" id="modalSuccess" hidden>
+        <h3>✅ Заявка принята!</h3>
+        <p>Наш гейм-мастер свяжется с вами в ближайшее время.</p>
+        <button type="button" class="btn btn--primary" id="successCloseBtn">Отлично</button>
+      </div>
+    </div>
+  </dialog>
+
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх" title="Наверх">↑</button>
+</body>
+</html>
+
+
+

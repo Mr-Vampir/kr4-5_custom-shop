@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты и клуб — MeepleBox</title>
+  <link rel="icon" href="Images/Dice.png" type="image/png">
+  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">К содержанию</a>
+
+  <!-- ШАПКА САЙТА -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="container header-topbar__inner">
+        <span class="header-topbar__info">Москва · магазин настольных игр и клуб</span>
+        <button type="button" class="header-topbar__link" data-open-modal="Задать вопрос">Обратная связь</button>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-main__inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo__icon">🎲</span>
+          <span class="brand-logo__text">MeepleBox</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="index.html" class="main-nav__link">Главная</a>
+          <a href="catalog.html" class="main-nav__link">Каталог</a>
+          <a href="contacts.html" class="main-nav__link is-active">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="catalog.html" class="btn btn--primary btn--sm">Каталог игр</a>
+          <a href="cart.html" class="btn btn--outline btn--sm">
+            Корзина <span class="cart-badge" id="header-cart-count">0</span>
+          </a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему" title="Сменить тему">☾</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <!-- Хлебные крошки -->
+        <nav class="breadcrumbs" aria-label="Навигация по разделам">
+          <a href="index.html">Главная</a>
+          <span>/</span>
+          <span>Контакты</span>
+        </nav>
+
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Магазин, самовывоз и игротека</span>
+            <h1 class="section-title">Контакты клуба MeepleBox</h1>
+          </div>
+          <button type="button" class="btn btn--primary" data-open-modal="Запись на игротеку или вопрос">Написать нам</button>
+        </div>
+
+        <!-- СЕТКА КОНТАКТОВ: Карточки слева + Яндекс.Карта справа -->
+        <div class="contacts-layout">
+          <!-- Левая колонка: Адрес, телефон и часы работы -->
+          <div class="contacts-cards">
+            <article class="contact-card">
+              <div class="contact-card__icon">📍</div>
+              <div>
+                <h2 class="contact-card__title">Адрес магазина и клуба</h2>
+                <p class="contact-card__value">г. Москва, Новая площадь, д. 8, стр. 1</p>
+                <p class="contact-card__note">1 этаж, вход со стороны Новой площади, рядом с «Кофеманией» (ориентир — шлагбаум во двор)</p>
+              </div>
+            </article>
+            <article class="contact-card">
+              <div class="contact-card__icon">☎</div>
+              <div>
+                <h2 class="contact-card__title">Телефон и почта</h2>
+                <p class="contact-card__value">
+                  <a href="tel:+74951234567" class="contact-card__link">+7 (495) 123-45-67</a>
+                </p>
+                <p class="contact-card__note">
+                  Почта для заказов и сотрудничества:
+                  <a href="mailto:hello@meeplebox.ru" class="contact-card__link">hello@meeplebox.ru</a>
+                </p>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-card__icon">🕰</div>
+              <div>
+                <h2 class="contact-card__title">Часы работы</h2>
+                <p class="contact-card__value">Ежедневно с 10:00 до 22:00</p>
+                <p class="contact-card__note">Без перерывов и выходных. Вечерние игротеки по пятницам и субботам до 23:00.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Правая колонка: Интерактивная карта (Яндекс.Карты) -->
+          <div class="map-card">
+            <div class="map-card__frame">
+              <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A4810eb18749badb0c3756eac1ff3df0885c4c3c030ab7adcadd67f7d7c7eef34&amp;width=100%25&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
+            </div>
+            <div class="map-card__footer">
+              <span>Клуб и магазин настольных игр MeepleBox</span>
+              <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="map-card__ext-link">
+                Открыть в Яндекс.Картах ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК «КАК ДОБРАТЬСЯ» ОТ МЕТРО -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Маршрут до дверей</span>
+            <h2 class="section-title">Как добраться от метро</h2>
+          </div>
+        </div>
+
+        <div class="route-grid">
+          <article class="route-card">
+            <span class="route-card__badge">🚇 Пешком ~ 1 минута</span>
+            <h3>От станции м. «Лубянка»</h3>
+            <ol class="route-steps">
+              <li>Выйдите через <strong>выход № 8</strong> (прямо к Никольской улице и Новой площади) или <strong>выход № 7</strong> через подземный переход.</li>
+              <li>Пройдите 50 метров вдоль фасада здания <strong>д. 8, стр. 1</strong> мимо «Кофемании».</li>
+              <li>Сразу за шлагбаумом слева находится вход в клуб настольных игр <strong>MeepleBox</strong>.</li>
+            </ol>
+          </article>
+
+          <article class="route-card">
+            <span class="route-card__badge">🚇 Пешком ~ 5 минут</span>
+            <h3>От станции м. «Китай-город»</h3>
+            <ol class="route-steps">
+              <li>Выйдите из <strong>выхода № 2</strong> в сторону Лубянского проезда и Политехнического музея.</li>
+              <li>Поднимитесь вверх по Новой площади в сторону Лубянской площади около 400 метров.</li>
+              <li>Поверните налево ко входу в здание <strong>Новая площадь, д. 8, стр. 1</strong>.</li>
+            </ol>
+          </article>
+
+          <article class="route-card">
+            <span class="route-card__badge">🚇 Пешком ~ 6 минут</span>
+            <h3>От станций м. «Кузнецкий Мост» / «Театральная»</h3>
+            <ol class="route-steps">
+              <li>Пройдите по Никольской улице или Театральному проезду до Лубянской площади.</li>
+              <li>Перейдите по подземному переходу на сторону Новой площади (выход № 8).</li>
+              <li>Вы окажетесь прямо у здания клуба <strong>MeepleBox</strong>.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer">🎲 MeepleBox</a>
+        <p class="footer__desc">
+          Создаем настроение для ваших вечеров с помощью лучших настольных игр. Оригинальные издания с бережной доставкой по Москве и всей России.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="index.html" class="footer__link">🏠 Главная</a></li>
+          <li><a href="catalog.html" class="footer__link">🎲 Каталог игр</a></li>
+          <li><a href="cart.html" class="footer__link">🛒 Корзина</a></li>
+          <li><a href="contacts.html" class="footer__link">☎ Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Связаться</h4>
+        <ul class="footer__list">
+          <li><a href="mailto:hello@meeplebox.ru" class="footer__link">✉ hello@meeplebox.ru</a></li>
+          <li><a href="tel:+74951234567" class="footer__link">☎ +7 (495) 123-45-67</a></li>
+          <li class="footer__text">🕰 Ежедневно, 10:00–22:00</li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__title">Клуб и самовывоз</h4>
+        <p class="footer__text">📍 Москва, Новая площадь, 8с1</p>
+        <a href="catalog.html" class="btn btn--outline btn--sm footer__cta">Перейти в каталог</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© 2026 MeepleBox. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ОБРАТНОЙ СВЯЗИ -->
+  <dialog class="modal" id="orderModal">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modalTitle">Обратная связь</h2>
+        <button type="button" class="modal__close" id="closeModalBtn" aria-label="Закрыть окно">✕</button>
+      </div>
+      <form class="modal__form" id="modalForm">
+        <label class="form-field">
+          <span>Имя *</span>
+          <input type="text" name="name" required placeholder="Иван">
+        </label>
+        <label class="form-field">
+          <span>Телефон *</span>
+          <input type="tel" name="phone" required placeholder="+7 (900) 123-45-67">
+        </label>
+        <label class="form-field">
+          <span>Комментарий или вопрос</span>
+          <textarea name="comment" id="modalComment" rows="3" placeholder="Например: забронировать стол на пятницу или уточнить наличие игры"></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary btn--full">Отправить</button>
+      </form>
+      <div class="modal__success" id="modalSuccess" hidden>
+        <h3>✅ Сообщение отправлено!</h3>
+        <p>Администратор клуба свяжется с вами в ближайшее время.</p>
+        <button type="button" class="btn btn--primary" id="successCloseBtn">Отлично</button>
+      </div>
+    </div>
+  </dialog>
+
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх" title="Наверх">↑</button>
+</body>
+</html>
+
+

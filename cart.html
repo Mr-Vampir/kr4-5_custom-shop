@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина — MeepleBox</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">К содержанию</a>
+
+  <!-- ШАПКА САЙТА -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="container header-topbar__inner">
+        <span class="header-topbar__info">Москва · магазин настольных игр и клуб</span>
+        <button type="button" class="header-topbar__link" data-open-modal="Задать вопрос">Обратная связь</button>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-main__inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo__icon">🎲</span>
+          <span class="brand-logo__text">MeepleBox</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="index.html" class="main-nav__link">Главная</a>
+          <a href="catalog.html" class="main-nav__link">Каталог</a>
+          <a href="contacts.html" class="main-nav__link">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="catalog.html" class="btn btn--primary btn--sm">Каталог игр</a>
+          <a href="cart.html" class="btn btn--outline btn--sm is-active">
+            Корзина <span class="cart-badge" id="header-cart-count">0</span>
+          </a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему" title="Сменить тему">☾</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <!-- Хлебные крошки -->
+        <nav class="breadcrumbs" aria-label="Навигация по разделам">
+          <a href="index.html">Главная</a>
+          <span>/</span>
+          <span>Корзина</span>
+        </nav>
+        <div class="section-head">
+          <h1 class="section-title">Корзина</h1>
+          <a href="catalog.html" class="cart-head-link">Продолжить покупки</a>
+        </div>
+
+        <!-- Пустое состояние корзины -->
+        <div class="cart-empty" id="cart-empty" hidden>
+          <div class="cart-empty__icon">🎲</div>
+          <h2>В корзине пока пусто</h2>
+          <p>Выберите настольную игру из каталога или подборки популярных хитов на главной странице.</p>
+          <a href="catalog.html" class="btn btn--primary">Перейти в каталог</a>
+        </div>
+
+        <!-- Основная сетка корзины -->
+        <div class="cart-layout" id="cart-content">
+          <!-- Левая колонка -->
+          <div class="cart-main">
+            <h2 class="cart-section-heading">Товары в корзине</h2>
+
+            <div class="cart-items" id="cart-items-list">
+              <!-- Карточки товаров подставляются через JS -->
+            </div>
+
+            <div class="cart-footer-actions">
+              <button type="button" class="btn btn--ghost btn--sm" id="clear-cart-btn">Очистить корзину</button>
+            </div>
+            <!-- Блок выбора протекторов и аксессуаров (адаптация калькулятора) -->
+            <div class="cart-addons">
+              <h2 class="cart-addons__title">🛡️ Защита и аксессуары для игр</h2>
+              <p class="cart-addons__subtitle">Сохраните карты и компоненты в идеальном состоянии с первой партии:</p>
+
+              <div class="addons-list">
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" data-addon-name="Протекторы для карт (100 шт.)" data-addon-price="250">
+                  <div class="addon-item__info">
+                    <strong>Протекторы для карт (100 шт., 63.5×88 мм)</strong>
+                    <small>Плотные прозрачные кармашки — защищают от потертостей и случайных капель</small>
+                  </div>
+                  <span class="addon-item__price">+ 250 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" data-addon-name="Мешочек для жетонов и кубиков" data-addon-price="320">
+                  <div class="addon-item__info">
+                    <strong>Бархатный мешочек для жетонов и кубиков</strong>
+                    <small>Удобно перемешивать и хранить мелкие компоненты</small>
+                  </div>
+                  <span class="addon-item__price">+ 320 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" data-addon-name="Подарочная упаковка + открытка" data-addon-price="350">
+                  <div class="addon-item__info">
+                    <strong>Подарочная крафт-упаковка с лентой</strong>
+                    <small>Добавим тематическую открытку с поздравлением</small>
+                  </div>
+                  <span class="addon-item__price">+ 350 ₽</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Итоговый расчет и форма заказа -->
+          <aside class="cart-summary">
+            <h2 class="cart-summary__title">Итого по заказу</h2>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Игры (<span id="summary-qty">0</span> шт.)</span>
+                <span id="summary-games-total">0 ₽</span>
+              </div>
+              <div class="summary-row">
+                <span>Протекторы и аксессуары</span>
+                <span id="summary-addons-total">0 ₽</span>
+              </div>
+              <div class="summary-row">
+                <span>Доставка</span>
+                <span id="summary-delivery">Бесплатно</span>
+              </div>
+              <div class="summary-row summary-row--total">
+                <span>К оплате</span>
+                <span id="summary-grand-total">0 ₽</span>
+              </div>
+            </div>
+
+            <form class="checkout-form" id="checkout-form">
+              <h3 class="checkout-form__heading">Данные получателя</h3>
+
+              <label class="form-field">
+                <span>Ваше имя *</span>
+                <input type="text" name="customerName" required placeholder="Алексей">
+              </label>
+
+              <label class="form-field">
+                <span>Телефон *</span>
+                <input type="tel" name="customerPhone" required placeholder="+7 (900) 123-45-67">
+              </label>
+
+              <label class="form-field">
+                <span>Способ получения</span>
+                <select name="deliveryType" id="delivery-type">
+                  <option value="0">Самовывоз из клуба (ул. Игровая, 15) — 0 ₽</option>
+                  <option value="350">Курьером по Москве — 350 ₽ (бесплатно от 4 000 ₽)</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Комментарий к заказу</span>
+                <textarea name="orderComment" rows="2" placeholder="Например: подобрать протекторы под Каркассон"></textarea>
+              </label>
+
+              <button type="submit" class="btn btn--primary btn--full">Оформить заказ</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer">🎲 MeepleBox</a>
+        <p class="footer__desc">
+          Создаем настроение для ваших вечеров с помощью лучших настольных игр. Оригинальные издания с бережной доставкой по Москве и всей России.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="index.html" class="footer__link">🏠 Главная</a></li>
+          <li><a href="catalog.html" class="footer__link">🎲 Каталог игр</a></li>
+          <li><a href="cart.html" class="footer__link">🛒 Корзина</a></li>
+          <li><a href="contacts.html" class="footer__link">☎ Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Связаться</h4>
+        <ul class="footer__list">
+          <li><a href="mailto:hello@meeplebox.ru" class="footer__link">✉ hello@meeplebox.ru</a></li>
+          <li><a href="tel:+74951234567" class="footer__link">☎ +7 (495) 123-45-67</a></li>
+          <li class="footer__text">🕰 Ежедневно, 10:00–22:00</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Клуб и самовывоз</h4>
+        <p class="footer__text">📍 Москва, Новая площадь, 8с1</p>
+        <a href="catalog.html" class="btn btn--outline btn--sm footer__cta">Перейти в каталог</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© 2026 MeepleBox. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно подтверждения заказа -->
+  <dialog class="modal" id="orderSuccessModal">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h2 class="modal__title">🎉 Заказ оформлен!</h2>
+        <button type="button" class="modal__close" id="closeOrderSuccessBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <p id="orderSuccessText">Спасибо за заказ! Мы уже проверяем комплектацию и скоро свяжемся с вами для подтверждения.</p>
+      <a href="index.html" class="btn btn--primary btn--full">Вернуться на главную</a>
+    </div>
+  </dialog>
+
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх" title="Наверх">
+  ↑
+</button>
+</body>
+</html>

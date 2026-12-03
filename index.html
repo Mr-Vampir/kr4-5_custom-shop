@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeepleBox — Магазин настольных игр в Москве</title>
+  <link rel="icon" type="png" href="Images/Dice.png">
+  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">К содержанию</a>
+
+  <!-- ШАПКА САЙТА -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="container header-topbar__inner">
+        <span class="header-topbar__info">Москва · магазин настольных игр и клуб</span>
+        <button type="button" class="header-topbar__link" data-open-modal="Задать вопрос">Обратная связь</button>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-main__inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo__icon">🎲</span>
+          <span class="brand-logo__text">MeepleBox</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="index.html" class="main-nav__link is-active">Главная</a>
+          <a href="catalog.html" class="main-nav__link">Каталог</a>
+          <a href="contacts.html" class="main-nav__link">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="catalog.html" class="btn btn--primary btn--sm">Каталог игр</a>
+          <a href="cart.html" class="btn btn--outline btn--sm">
+            Корзина <span class="cart-badge" id="header-cart-count">0</span>
+          </a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему"
+            title="Сменить тему">☾</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="hero__eyebrow">Новинки 2026 и мировая классика</span>
+          <h1 class="hero__title">Настольные игры для уютных вечеров и больших компаний</h1>
+          <p class="hero__subtitle">
+            Стратегии, детективные квесты, игры для двоих и веселые пати-геймы. Подберем идеальную коробку под ваш опыт
+            и количество игроков.
+          </p>
+          <div class="hero__actions">
+            <a href="catalog.html" class="btn btn--primary">Выбрать игру</a>
+            <button type="button" class="btn btn--outline" data-open-modal="Помощь с выбором игры">Подобрать по
+              параметрам</button>
+          </div>
+          <div class="hero__meta">
+            <span>🚚 Доставка по Москве за 1 день</span>
+            <span>🛡️ Оригинальные издания</span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-showcase">
+            <div class="hero-showcase__card">
+              <div class="hero-showcase__top">
+                <div class="hero-showcase__info">
+                  <span class="badge badge--accent">Хит недели</span>
+                  <h3>Дюна: Империя</h3>
+                  <p>1–4 игрока · 60–120 мин · 13+</p>
+                </div>
+                <div class="hero-showcase__thumb">
+                  <img src="Images/duneempire.png" alt="Настольная игра Дюна: Империя">
+                </div>
+              </div>
+
+              <div class="hero-showcase__bottom">
+                <strong>5 490 ₽</strong>
+                <button type="button" class="btn btn--sm hero-showcase__btn add-to-cart" data-title="Дюна: Империя"
+                  data-price="5490" data-image="Images/duneempire.png">
+                  В корзину
+                </button>
+              </div>
+            </div>
+            <div class="hero-showcase__mini-grid">
+              <div class="mini-category">
+                <span>⚔️</span>
+                <div>
+                  <strong>Стратегии</strong>
+                  <small>Глубокий тактический геймплей</small>
+                </div>
+              </div>
+              <div class="mini-category">
+                <span>🎉</span>
+                <div>
+                  <strong>Для компании</strong>
+                  <small>Быстрые правила за 3 минуты</small>
+                </div>
+              </div>
+              <div class="mini-category">
+                <span>💑</span>
+                <div>
+                  <strong>Для двоих</strong>
+                  <small>Дуэльные и кооперативные</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОПУЛЯРНЫЕ ИГРЫ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Выбор игроков</span>
+            <h2 class="section-title">Популярные настольные игры</h2>
+          </div>
+          <a href="catalog.html" class="btn btn--outline">Весь каталог →</a>
+        </div>
+
+        <div class="products-grid">
+          <!-- Карточка 1: Каркассон -->
+          <article class="product-card">
+            <span class="product-card__badge">Хит продаж</span>
+            <div class="product-card__thumb">
+              <img src="Images/carcassonne.png" alt="Настольная игра Каркассон" loading="lazy">
+            </div>
+            <div class="product-card__specs">2–5 игроков · 45 мин · 7+</div>
+            <h3 class="product-card__title">Каркассон</h3>
+            <p class="product-card__desc">
+              Классическая семейная стратегия о строительстве средневековых городов, дорог и монастырей.
+            </p>
+            <div class="product-card__footer">
+              <span class="product-card__price">2 290 ₽</span>
+              <div class="product-card__buttons">
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Каркассон"
+                  data-price="2290" data-image="Images/carcassonne.png">В корзину</button>
+                <button type="button" class="btn btn--ghost btn--sm"
+                  data-open-modal="Быстрый заказ: Каркассон">Заказ</button>
+              </div>
+            </div>
+          </article>
+          <!-- Карточка 2: Каскадия -->
+          <article class="product-card">
+            <span class="product-card__badge badge--new">Новинка</span>
+            <div class="product-card__thumb">
+              <img src="Images/cascadia.png" alt="Настольная игра Каскадия" loading="lazy">
+            </div>
+            <div class="product-card__specs">1–5 игроков · 60 мин · 10+</div>
+            <h3 class="product-card__title">Каскадия</h3>
+            <p class="product-card__desc">
+              Медитативная игра-головоломка о создании гармоничной экосистемы тихоокеанского побережья.
+            </p>
+            <div class="product-card__footer">
+              <span class="product-card__price">3 490 ₽</span>
+              <div class="product-card__buttons">
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Каскадия"
+                  data-price="3490" data-image="Images/cascadia.png">В корзину</button>
+                <button type="button" class="btn btn--ghost btn--sm"
+                  data-open-modal="Быстрый заказ: Каскадия">Заказ</button>
+              </div>
+            </div>
+          </article>
+          <!-- Карточка 3: Кодовые имена -->
+          <article class="product-card">
+            <span class="product-card__badge">Для компании</span>
+            <div class="product-card__thumb">
+              <img src="Images/codenames.png" alt="Настольная игра Кодовые имена" loading="lazy">
+            </div>
+            <div class="product-card__specs">4–8 игроков · 15 мин · 10+</div>
+            <h3 class="product-card__title">Кодовые имена</h3>
+            <p class="product-card__desc">
+              Командная игра на ассоциации и дедукцию, где капитаны шифруют агентов одним словом.
+            </p>
+            <div class="product-card__footer">
+              <span class="product-card__price">1 890 ₽</span>
+              <div class="product-card__buttons">
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-title="Кодовые имена"
+                  data-price="1890" data-image="Images/codenames.png">В корзину</button>
+                <button type="button" class="btn btn--ghost btn--sm"
+                  data-open-modal="Быстрый заказ: Кодовые имена">Заказ</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- НАШ ПОДХОД -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="section-eyebrow">Наш подход</span>
+          <h2 class="section-title">Почему выбирают MeepleBox</h2>
+        </div>
+
+        <div class="approach-grid">
+          <article class="approach-card">
+            <span class="approach-card__num">01</span>
+            <h3>Никаких вмятин на коробках</h3>
+            <p>Заворачиваем каждую игру в несколько слоев воздушно-пузырчатой пленки и жесткий гофрокартон —
+              коллекционный вид гарантирован.</p>
+          </article>
+
+          <article class="approach-card">
+            <span class="approach-card__num">02</span>
+            <h3>Протекторы под размер карт</h3>
+            <p>Сразу подскажем точный размер и количество протекторов, чтобы карты не истирались даже после сотни
+              партий.</p>
+          </article>
+
+          <article class="approach-card">
+            <span class="approach-card__num">03</span>
+            <h3>Подбор от гейм-мастера</h3>
+            <p>Расскажите, какие фильмы, книги или игры вам нравятся — мы соберем персональную подборку под ваш состав
+              игроков.</p>
+          </article>
+
+          <article class="approach-card">
+            <span class="approach-card__num">04</span>
+            <h3>Только официальные издания</h3>
+            <p>Работаем напрямую с ведущими издательствами. Все компоненты, правила и дополнения на русском языке с
+              гарантией комплектации.</p>
+          </article>
+
+          <article class="approach-card">
+            <span class="approach-card__num">05</span>
+            <h3>Удобный самовывоз и доставка</h3>
+            <p>Заберите заказ бесплатно из нашего клуба-магазина в Москве или закажите курьерскую доставку до двери в
+              удобный интервал.</p>
+          </article>
+
+          <article class="approach-card">
+            <span class="approach-card__num">06</span>
+            <h3>Игротеки для компаний</h3>
+            <p>Помогаем подобрать наборы игр в офис или организуем выездную корпоративную игротеку с ведущими.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВОПРОСЫ О МАГАЗИНЕ -->
+    <section class="section">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <span class="section-eyebrow">Помощь покупателям</span>
+          <h2 class="section-title">Вопросы о магазине</h2>
+          <p>Собрали ответы на частые вопросы о подборе настольных игр, оформлении заказа и проверке комплектации.</p>
+          <button type="button" class="btn btn--primary" data-open-modal="Консультация гейм-мастера">Задать свой
+            вопрос</button>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-item__question">Где сравнить настольные игры между собой?</summary>
+            <div class="faq-item__answer">
+              <p>В каталоге доступна таблица сравнения: можно сопоставить игры по числу участников, длительности партии,
+                возрасту и сложности правил.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">Как подобрать игру, если мы новички?</summary>
+            <div class="faq-item__answer">
+              <p>Обратите внимание на тег «Новичок» в каталоге или нажмите кнопку «Задать свой вопрос» — мы подберем 3–4
+                варианта под ваш состав компании и бюджет.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">Как оформить заказ или быструю заявку?</summary>
+            <div class="faq-item__answer">
+              <p>Добавьте нужные игры в корзину и перейдите к оформлению. Для одной позиции можно нажать «Быстрый заказ»
+                прямо в карточке товара.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">Есть ли у вас протекторы для карт и аксессуары?</summary>
+            <div class="faq-item__answer">
+              <p>Да, в корзине можно сразу добавить подходящие по размеру протекторы, мешочки для компонентов и
+                подарочную упаковку.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+    <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <!-- Колонка 1: Бренд -->
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer">🎲 MeepleShop</a>
+        <p class="footer__desc">
+          Создаем настроение для ваших вечеров с помощью лучших настольных игр. Оригинальные издания с бережной
+          доставкой по Москве и всей России.
+        </p>
+      </div>
+
+      <!-- Колонка 2: Навигация -->
+      <div class="footer__col">
+        <h4 class="footer__title">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="index.html" class="footer__link">🏠 Главная</a></li>
+          <li><a href="catalog.html" class="footer__link">🎲 Каталог игр</a></li>
+          <li><a href="cart.html" class="footer__link">🛒 Корзина</a></li>
+          <li><a href="contacts.html" class="footer__link">☎ Контакты</a></li>
+        </ul>
+      </div>
+
+      <!-- Колонка 3: Связаться -->
+      <div class="footer__col">
+        <h4 class="footer__title">Связаться</h4>
+        <ul class="footer__list">
+          <li><a href="mailto:hello@meepleshop.ru" class="footer__link">✉ hello@meepleshop.ru</a></li>
+          <li><a href="tel:+74951234567" class="footer__link">☎ +7 (495) 123-45-67</a></li>
+          <li class="footer__text">🕰 Ежедневно, 10:00–22:00</li>
+        </ul>
+      </div>
+
+      <!-- Колонка 4: Адрес и действие -->
+      <div class="footer__col">
+        <h4 class="footer__title">Клуб и самовывоз</h4>
+        <p class="footer__text">📍 Москва, Новая площадь, 8с1</p>
+        <a href="catalog.html" class="btn btn--outline btn--sm footer__cta">Перейти в каталог</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© 2026 MeepleShop. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЗАЯВКИ / БЫСТРОГО ЗАКАЗА -->
+  <dialog class="modal" id="orderModal">
+    <div class="modal__box">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modalTitle">Заявка</h2>
+        <button type="button" class="modal__close" id="closeModalBtn" aria-label="Закрыть окно">✕</button>
+      </div>
+
+      <form class="modal__form" id="modalForm">
+        <label class="form-field">
+          <span>Имя *</span>
+          <input type="text" name="name" required placeholder="Иван">
+        </label>
+
+        <label class="form-field">
+          <span>Электронная почта *</span>
+          <input type="email" name="email" required placeholder="ivan@example.ru">
+        </label>
+
+        <label class="form-field">
+          <span>Телефон *</span>
+          <input type="tel" name="phone" required placeholder="+7 (900) 123-45-67">
+        </label>
+
+        <label class="form-field">
+          <span>Тема заявки</span>
+          <select name="topic" id="modalTopic">
+            <option value="Быстрый заказ игры">Быстрый заказ игры</option>
+            <option value="Консультация гейм-мастера">Консультация гейм-мастера</option>
+            <option value="Доставка и самовывоз">Доставка и самовывоз</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>Комментарий (необязательно)</span>
+          <textarea name="comment" id="modalComment" rows="3"
+            placeholder="Напишите название игры или пожелания..."></textarea>
+        </label>
+
+        <label class="form-checkbox">
+          <input type="checkbox" required checked>
+          <span>Согласен на обработку данных заявки</span>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+      </form>
+
+      <div class="modal__success" id="modalSuccess" hidden>
+        <h3>✅ Заявка принята!</h3>
+        <p>Наш гейм-мастер свяжется с вами в ближайшее время.</p>
+        <button type="button" class="btn btn--primary" id="successCloseBtn">Отлично</button>
+      </div>
+    </div>
+  </dialog>
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх" title="Наверх">
+    ↑
+  </button>
+</body>
+
+</html>
